@@ -1,0 +1,323 @@
+htmlDownloadCopy code<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Portofolio - Maluthfia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #f8fafc;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            color: #1e293b;
+            position: relative;
+            overflow: hidden;
+            animation: cardEntry 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEntry {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #3b82f6);
+            background-size: 200% 100%;
+            animation: gradientMove 3s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 100% 0%; }
+            100% { background-position: -100% 0%; }
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .pitch-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            line-height: 1.7;
+            border-left: 5px solid #3b82f6;
+            font-size: 1rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .feature-item:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .icon-circle {
+            width: 32px;
+            height: 32px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .contact-area {
+            background: #1e293b;
+            border-radius: 24px;
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+        }
+
+        .email-display {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            word-break: break-all;
+            border: 1px dashed rgba(255,255,255,0.3);
+            display: block;
+            text-decoration: none;
+            color: #60a5fa;
+            transition: all 0.3s;
+        }
+
+        .email-display:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.02);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .main-btn {
+            flex: 2;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .copy-btn {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .main-btn:hover { background: #2563eb; transform: translateY(-2px); }
+        .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .footer-text {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #10b981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 2rem 1.5rem; }
+            .features { grid-template-columns: 1fr; }
+            h1 { font-size: 1.6rem; }
+            .btn-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="profile-section">
+            <span class="badge">Siap Bekerja</span>
+            <h1>Halo, Saya Maluthfia</h1>
+            <p class="subtitle">Data & Document Specialist</p>
+        </div>
+
+        <div class="pitch-box">
+            "Saya membantu Anda merapikan, mengkategorikan, dan mengelola dokumen yang berantakan menjadi sistem yang <strong>terstruktur, mudah dicari, dan profesional.</strong> Ketelitian adalah prioritas utama saya."
+        </div>
+
+        <div class="features">
+            <div class="feature-item">
+                <div class="icon-circle">✓</div>
+                <span>Sangat Teliti</span>
+            </div>
+            <div class="feature-item">
+                <div class="icon-circle">✓</div>
+                <span>Cepat & Tepat</span>
+            </div>
+            <div class="feature-item">
+                <div class="icon-circle">✓</div>
+                <span>Sistematis</span>
+            </div>
+            <div class="feature-item">
+                <div class="icon-circle">✓</div>
+                <span>Privasi Terjamin</span>
+            </div>
+        </div>
+
+        <div class="contact-area">
+            <p style="font-size: 0.9rem; opacity: 0.8;">Tertarik bekerja sama? Hubungi saya di:</p>
+            <a href="mailto:MALUTHFIA21@GMAIL.COM" class="email-display" id="emailText">MALUTHFIA21@GMAIL.COM</a>
+            
+            <div class="btn-group">
+                <a href="mailto:MALUTHFIA21@GMAIL.COM" class="main-btn">
+                    <span>📩 Kirim Email Sekarang</span>
+                </a>
+                <button class="copy-btn" onclick="copyEmail()">📋 Salin</button>
+            </div>
+        </div>
+
+        <p class="footer-text">
+            Tersedia untuk proyek jangka pendek maupun panjang.
+        </p>
+    </div>
+
+    <div id="toast" class="toast">✅ Email berhasil disalin!</div>
+
+    <script>
+        function copyEmail() {
+            const email = "MALUTHFIA21@GMAIL.COM";
+            navigator.clipboard.writeText(email).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            });
+        }
+
+        // Add visual interest: Mouse track effect
+        document.addEventListener('mousemove', (e) => {
+            const card = document.querySelector('.card');
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const dx = x - xc;
+                const dy = y - yc;
+                
+                card.style.transform = `rotateY(${dx/30}deg) rotateX(${-dy/30}deg)`;
+            } else {
+                card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            }
+        });
+    </script>
+</body>
+</html>
